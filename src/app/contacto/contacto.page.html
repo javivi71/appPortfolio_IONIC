@@ -1,0 +1,65 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>contacto</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">contacto</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <!-- Formulario -->
+  <ion-item>
+    <ion-input [(ngModel)]="nombre" placeholder="Escribe el nombre">Nombre</ion-input>
+  </ion-item>
+
+  <ion-item>
+     <ion-input [(ngModel)]="correo" placeholder="Escribe un correo">Correo</ion-input>
+  </ion-item>
+
+  <ion-item>
+      <ion-textarea [(ngModel)]="mensaje" placeholder="Escribe un mensaje">Mensaje</ion-textarea>
+  </ion-item>
+
+  <ion-button (click)="guardar()" expand="full">Enviar Datos</ion-button>
+   <!--
+      *ngIf está deprecated  
+      
+      <div *ngIf="resultado">
+       <div *ngIf="resultado">
+         <h2>Datos guardados</h2>
+            <p>{{nombre}}</p>
+            <p>{{correo}}</p>
+            <p>{{mensaje}}</p>
+       </div>
+   -->
+
+   <!--
+   @if (resultado) { 
+   <div>
+     <h2>Datos guardados</h2>
+       <p>{{nombre}}</p>
+       <p>{{correo}}</p>
+       <p>{{mensaje}}</p>
+   </div>
+  }
+  -->
+
+  <!-- Variante @else -->
+  @if (resultado && resultado.nombre) {
+    <p>Datos completos</p>
+  } @else if (resultado) {
+    <p>Datos incompletos</p>
+  } @else {
+    <p>Sin datos</p>
+  }
+
+
+   <!-- Fin del formulario -->
+</ion-content>
+
+
+
